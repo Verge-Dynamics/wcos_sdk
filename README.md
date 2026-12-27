@@ -1,92 +1,46 @@
-# wcos_sdk
- 24/7 headless cloud simulation sandbox (Python SDK) to pre-train collision-avoidance driving policies before CARLA.
+# WCOS Python SDK
 
+24/7 cloud headless simulation sandbox by Verge Dynamics for pre-training collision-avoidance driving policies in multi-hour runs before deploying to CARLA — without local 3D GPU overhead.
 
-WCOS Python SDK
+## What Is Included
+- `train_rl_example.py`: Primary multi-hour online RL training loop (`LightweightRLPolicy`) with automatic crisis scenario rotation and policy checkpointing.
+- `wcos_sdk.py`: Core REST client (`WCOSClient`) and native RL environment (`WCOSEnv`).
+- `wcos_gym.py`: Gymnasium / Stable-Baselines3 wrapper (`WCOSGymEnv`) for custom PPO/SAC pipelines.
+- `quickstart_example.py`: 5-step smoke test to verify API key authentication and live telemetry.
+- `QUICKSTART.md`: Local setup and troubleshooting guide.
 
-WCOS (World Core OS) by Verge Dynamics is a 24/7 headless cloud simulation sandbox for pre-training collision-avoidance and crisis-response driving policies in parallel 7–10h runs before deploying to CARLA — without local 3D GPU overhead.
-Your neural network or RL policy runs locally on your CPU/GPU, while WCOS streams deterministic state telemetry and physics over HTTPS.
+## Setup
+1. Clone the repository and enter the package directory:
+   git clone https://github.com/zheton85-web/wcos_sdk
+   cd wcos_sdk/wcos-client-pack
 
-Key Features
+2. Install the required dependency:
+   pip install requests
 
-• Zero Local 3D Engine Overhead: Pre-train driving policies without spinning up heavy local Unreal/CARLA instances.
-• Gymnasium-Style Interface (WCOSEnv): Standard reset() and step(WCOSAction) loop ready for PPO, SAC, DQN, and custom RL pipelines.
-• Built-in Edge-Case & Crisis Injection: Trigger road_blockage, sudden_pedestrian, signal_failure, and storm_surge mid-episode via trigger_crisis().
-• Isolated Cloud Sessions: Every (X-API-Key, X-Session-ID) pair runs in its own isolated physics environment with zero queue blocking.
-• Dataset Export: Export episode telemetry logs directly to json or csv.
+3. Set your personal alpha API key:
+   export WCOS_API_KEY="your-alpha-api-key"
 
-Installation
+## Multi-Hour RL Pre-Training (`train_rl_example.py`)
+Run a continuous 7-hour headless training session out of the box (no PyTorch or local GPU required):
 
-1. Clone this repository:bash
-git clone https://github.com/zheton85-web/WCOS_sdk.git
-cd WCOS_sdk
-Будьте обачні, використовуючи код.
-2. Install the only required dependency:bash
-pip install requests
-Будьте обачні, використовуючи код.
+   python train_rl_example.py --hours 7
 
-Quickstart (~2 Minutes)
+What happens during the run:
+- **Online Policy Optimization:** Uses Evolution Strategies / Policy Search (`LightweightRLPolicy`) to perturb and update policy weights after every episode based on collision-free progress.
+- **Crisis Rotation:** Automatically cycles through `road_blockage`, `sudden_pedestrian`, `signal_failure`, and `storm_surge` on every reset.
+- **Fault Tolerance & Checkpoints:** Automatically retries transient network drops and saves learned weights plus reward metrics to `wcos_learned_policy.json` every 50 episodes.
+- **Custom Model Hook:** Replace `agent.act(obs)` inside `train_rl_example.py` with your own PyTorch / JAX policy network to pre-train before transferring weights to CARLA.
 
-1. Set your personal alpha API key as an environment variable (or pass it directly in Python):bash
-export WCOS_API_KEY="your-alpha-api-key"
-Будьте обачні, використовуючи код.
-2. Run the verification script to test authentication, spin up a headless cloud session, and inspect telemetry:bash
-python quickstart_example.py
-Будьте обачні, використовуючи код.
+## Quick Verification & Custom Frameworks
+- **2-second connection check:**
+  python quickstart_example.py
 
-Usage Examples
+- **Stable-Baselines3 / Gymnasium (`wcos_gym.py`):**
+  Install optional dependencies (`pip install gymnasium numpy stable-baselines3`) and wrap `WCOSGymEnv(base_url="https://onrender.com", api_key="your-alpha-api-key")` directly into `PPO("MlpPolicy", env)`.
 
+## Roadmap
+- Q1 2027: Multi-domain headless physics support (MuJoCo robotics manipulation & locomotion tasks alongside CARLA).
 
-1. Gymnasium-Style RL Loop (WCOSEnv)
+## Alpha Access & License
+Open a GitHub Issue in https://github.com or reply to our outreach email to request a personal alpha API key. Released under the MIT License.
 
-Use WCOSEnv to plug directly into your reinforcement learning training loop:
-python
-from wcos_sdk import WCOSEnv, WCOSAction
-
-env = WCOSEnv(
-    base_url="https://verge-9h1f.onrender.com/api/v1",
-    api_key="your-alpha-api-key"
-)
-
-obs = env.reset(
-    scenario="sudden_pedestrian",
-    start_simulation=True,
-    sim_config={"map": "Town01", "weather": "Clear", "vehicles": 10}
-)
-
-for _ in range(100):
-    action = WCOSAction(throttle=0.5, steer=0.0, brake=0.0)
-    obs, reward, done, info = env.step(action)
-    if done:
-        break
-Будьте обачні, використовуючи код.
-
-2. Direct REST Client (WCOSClient)
-
-Use WCOSClient for fine-grained control, crisis injection, and dataset exports:
-python
-from wcos_sdk import WCOSClient
-
-client = WCOSClient(
-    base_url="https://verge-9h1f.onrender.com/api/v1",
-    api_key="your-alpha-api-key"
-)
-
-client.start_simulation(map="Town01", weather="Clear", vehicles=10, agent="external_api")
-client.trigger_crisis("road_blockage")
-
-world_state = client.get_world_state()
-client.send_control(throttle=0.4, steer=-0.1, brake=0.0)
-
-dataset = client.export_dataset(fmt="json")
-client.stop_simulation()
-Будьте обачні, використовуючи код.
-
-Closed Alpha Access
-
-We are actively onboarding CARLA and RL developers into our closed alpha.
-To get a personal API key, open a GitHub Issue in this repository or reply to our outreach email.
-
-License
-
-MIT License
