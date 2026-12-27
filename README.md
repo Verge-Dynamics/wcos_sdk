@@ -41,5 +41,5 @@ What happens during the run:
 - Q1 2027: Multi-domain headless physics support (MuJoCo robotics manipulation & locomotion tasks alongside CARLA).
 
 ## Alpha Access & License
-Open a GitHub Issue in https://github.com or reply to our outreach email to request a personal alpha API key. Released under the MIT License.
+Open a GitHub Issue in https://github.com/zheton85-web/wcos_sdk/tree/main/wcos-client-pack or reply to our outreach email to request a personal alpha API key. Released under the MIT License.
 
