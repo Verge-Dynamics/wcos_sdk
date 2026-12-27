@@ -11,7 +11,7 @@
 
 ## Setup
 1. Clone the repository and enter the package directory:
-   git clone https://github.com/zheton85-web/wcos_sdk/wcos-client-pack
+   git clone https://github.com/zheton85-web/wcos_sdk/tree/main/wcos-client-pack
 
 2. Install the required dependency:
    pip install requests
