@@ -30,6 +30,9 @@ What happens during the run:
 - **Fault Tolerance & Checkpoints:** Automatically retries transient network drops and saves learned weights plus reward metrics to `wcos_learned_policy.json` every 50 episodes.
 - **Custom Model Hook:** Replace `agent.act(obs)` inside `train_rl_example.py` with your own PyTorch / JAX policy network to pre-train before transferring weights to CARLA.
 
+## U can also download the results of the run using this command: 
+  python download_results.py --session-id <session_id> --out ./results
+
 ## Quick Verification & Custom Frameworks
 - **2-second connection check:**
   python quickstart_example.py
