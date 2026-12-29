@@ -6,7 +6,7 @@ import random
 import time
 from wcos_sdk import WCOSEnv, WCOSAction
 
-API_URL = os.getenv("WCOS_API_URL", "https://verge-9h1f.onrender.com")
+API_URL = os.getenv("WCOS_API_URL", "https://onrender.com")
 API_KEY = os.getenv("WCOS_API_KEY", "your-alpha-api-key")
 
 SCENARIOS = ["road_blockage", "sudden_pedestrian", "signal_failure", "storm_surge"]
@@ -170,7 +170,38 @@ def run_long_pretraining(hours: float = 7.0, max_steps_per_episode: int = 500):
 
     except KeyboardInterrupt:
         print("\n[INFO] Interrupted by user. Saving learned policy...")
+        with open("wcos_learned_policy.json", "w") as f:
+            json.dump(
+                {
+                    "session_id": env.client.session_id,
+                    "episodes_completed": episode,
+                    "total_steps": total_steps,
+                    "elapsed_hours": round((time.time() - start_time) / 3600.0, 3),
+                    "baseline_reward": round(baseline_reward, 3),
+                    "best_reward": round(best_reward, 3),
+                    "best_weights": agent.best_weights,
+                },
+                f,
+                indent=2,
+            )
     finally:
+        try:
+            with open("wcos_learned_policy.json", "w") as f:
+                json.dump(
+                    {
+                        "session_id": env.client.session_id,
+                        "episodes_completed": episode,
+                        "total_steps": total_steps,
+                        "elapsed_hours": round((time.time() - start_time) / 3600.0, 3),
+                        "baseline_reward": round(baseline_reward, 3),
+                        "best_reward": round(best_reward, 3),
+                        "best_weights": agent.best_weights,
+                    },
+                    f,
+                    indent=2,
+                )
+        except Exception:
+            pass
         try:
             env.client.stop_simulation()
         except Exception:
