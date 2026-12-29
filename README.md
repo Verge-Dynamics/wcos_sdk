@@ -8,6 +8,7 @@
 - `wcos_gym.py`: Gymnasium / Stable-Baselines3 wrapper (`WCOSGymEnv`) for custom PPO/SAC pipelines.
 - `quickstart_example.py`: 5-step smoke test to verify API key authentication and live telemetry.
 - `QUICKSTART.md`: Local setup and troubleshooting guide.
+- `download_results.py`: After training finishes, collect the run's artefacts (learned policy + server telemetry + summary) into a single downloadable zip. Not part of the simulation process.
 
 ## Setup
 1. Clone the repository and enter the package directory:
