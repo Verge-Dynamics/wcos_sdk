@@ -33,7 +33,7 @@ What happens during the run:
 ## Download results after the run:: 
   python download_results.py --session-id <session_id> --out ./results
 
-## Quick Verification & Custom Frameworks (not a part of simualtion procces)
+## Quick Verification & Custom Frameworks (not a part of simualtion process)
 - **2-second connection check:**
   python quickstart_example.py
 
