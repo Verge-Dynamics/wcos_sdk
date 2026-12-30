@@ -21,3 +21,9 @@ Welcome to **WCOS (World Core OS)** by **Verge Dynamics** - a 24/7 cloud simulat
 - `client.trigger_crisis(crisis_type)` - injects edge-case events (`road_blockage`, `sudden_pedestrian`, `signal_failure`, `storm_surge`).
 - `client.get_world_state()` - fetches active sector state.
 - `client.export_dataset(fmt="csv")` - exports logged episode telemetry (`csv` or `json`).
+
+## 4. MuJoCo (optional, local physics)
+1. Install: `pip install mujoco` (and `pip install gymnasium` for the SB3 wrapper).
+2. Smoke test: `python quickstart_mujoco.py`
+3. Train: `python train_mujoco_example.py --hours 1 --task cartpole`
+4. Download results: `python download_results.py --session-id <id> --out ./results` (auto-detects `mujoco_learned_policy.json`).

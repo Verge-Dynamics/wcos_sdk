@@ -1,13 +1,13 @@
 """WCOS Training Results Downloader (Option C — client side).
 
-Run this AFTER `train_carla_example.py` finishes to collect the training
+Run this AFTER `train_rl_example.py` finishes to collect the training
 artefacts from the Render cloud and bundle them into a downloadable zip:
 
     python download_results.py --session-id <session_id> --out ./results
 
 It pulls:
   * telemetry from the WCOS server via the existing `export_dataset` endpoint
-  * the learned policy from the local `wcos_learned_policy.json`
+  * the learned policy from the local policy file (CARLA or MuJoCo)
   * a combined training summary
 
 Nothing on the server is modified — this only reads.
@@ -22,9 +22,9 @@ from pathlib import Path
 
 from wcos_sdk import WCOSClient
 
-API_URL = os.getenv("WCOS_API_URL", "https://verge-9h1f.onrender.com/api/v1")
+API_URL = os.getenv("WCOS_API_URL", "https://onrender.com")
 API_KEY = os.getenv("WCOS_API_KEY", "your-alpha-api-key")
-POLICY_FILE = "wcos_learned_policy.json"
+POLICY_FILES = ["wcos_learned_policy.json", "mujoco_learned_policy.json"]
 
 
 def _utc_now() -> str:
@@ -37,6 +37,7 @@ def collect_results(
     api_key: str = API_KEY,
     out_dir: str = "wcos_training_results",
     fmt: str = "json",
+    policy_file: str | None = None,
 ) -> str:
     """Download telemetry from the server and package it with the local policy."""
     client = WCOSClient(base_url=api_url, api_key=api_key)
@@ -60,17 +61,25 @@ def collect_results(
     # ------------------------------------------------------------------
     # 2. Read the locally-saved learned policy (if present)
     # ------------------------------------------------------------------
-    policy_path = Path(POLICY_FILE)
+    policy_path = None
+    if policy_file:
+        policy_path = Path(policy_file)
+    else:
+        for candidate in POLICY_FILES:
+            p = Path(candidate)
+            if p.exists():
+                policy_path = p
+                break
     policy = None
-    if policy_path.exists():
+    if policy_path is not None and policy_path.exists():
         try:
             with open(policy_path, "r", encoding="utf-8") as f:
                 policy = json.load(f)
-            print(f"[OK] Loaded local training policy: {POLICY_FILE}")
+            print(f"[OK] Loaded local training policy: {policy_path}")
         except Exception as exc:  # noqa: BLE001
-            print(f"[WARN] Could not read {POLICY_FILE}: {exc}")
+            print(f"[WARN] Could not read {policy_path}: {exc}")
     else:
-        print(f"[WARN] No local {POLICY_FILE} found (training may not have saved yet)")
+        print(f"[WARN] No local policy file found (training may not have saved yet)")
 
     # ------------------------------------------------------------------
     # 3. Build a combined training summary
@@ -147,6 +156,11 @@ def main() -> None:
         choices=["json", "csv"],
         help="Telemetry export format from the server",
     )
+    parser.add_argument(
+        "--policy-file",
+        default=None,
+        help="Path to a learned policy JSON (auto-detects wcos/mujoco policy files)",
+    )
     args = parser.parse_args()
 
     collect_results(
@@ -155,6 +169,7 @@ def main() -> None:
         api_key=args.api_key,
         out_dir=args.out_dir,
         fmt=args.format,
+        policy_file=args.policy_file,
     )
 
 
