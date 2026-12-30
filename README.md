@@ -10,41 +10,62 @@
 - `QUICKSTART.md`: Local setup and troubleshooting guide.
 - `download_results.py`: After training finishes, collect the run's artefacts (learned policy + server telemetry + summary) into a single downloadable zip. Not part of the simulation process.
 
-## Setup
-1. Clone the repository and enter the package directory:
-   git clone https://github.com
-cd wcos_sdk/wcos-client-pack
+
+## Setup & Run — MuJoCo (Local Physics)
+
+- 1. Clone the repository and enter the directory:powershell
+   `git clone https://github.com/zheton85-web/wcos_sdk.git
+   cd wcos_sdk/wcos-client-pack`
+
+- 2. Install dependencies:powershell
+`pip install mujoco`
+
+(Optional for Stable-Baselines3: pip install gymnasium numpy stable-baselines3)
+
+-3. Set your API key:powershell
+`$env:WCOS_API_KEY="your-alpha-api-key"`
+
+-4. Run simulation:powershell
+`python quickstart_mujoco.py`
+`python train_mujoco_example.py --hours 1 --task cartpole`
+
+-5. Save results after the run:powershell
+`python download_results.py --out ./results`
+
+What WCOS adds to MuJoCo:
+• Domain randomization: Dynamic mass, friction, gravity, damping, and actuator gains.
+• Edge-case scenarios: actuator_failure, sensor_noise, external_perturbation, terrain_roughness, payload_shift, and delayed_control.
+• Curriculum learning: Auto-escalates difficulty based on policy success rate.
+• Safety layer: Torque/velocity limits, collision penalties, and early termination.
+• Multi-task registry: Extensible support for cartpole and reacher.
+• Flexible rendering: Headless by default, optional visualization via --render.
 
 
-2. Install the required dependency:
-   pip install requests
+## Setup & Run — CARLA (Cloud Headless)
 
-3. Set your personal alpha API key:
-   export WCOS_API_KEY="your-alpha-api-key"
+-1. Clone the repository and enter the directory:powershell
+`git clone https://github.com/zheton85-web/wcos_sdk.git
+cd wcos_sdk/wcos-client-pack`
 
-## Multi-Hour RL Pre-Training (`train_carla_example.py`)
-Run a continuous 7-hour headless training session out of the box (no PyTorch or local GPU required):
+-2. Install dependency:powershell
+`pip install requests`
 
-   python train_carla_example.py --hours 7
+-3. Set your API key:powershell
+`$env:WCOS_API_KEY="your-alpha-api-key"`
 
-What happens during the run:
-- **Online Policy Optimization:** Uses Evolution Strategies / Policy Search (`LightweightRLPolicy`) to perturb and update policy weights after every episode based on collision-free progress.
-- **Crisis Rotation:** Automatically cycles through `road_blockage`, `sudden_pedestrian`, `signal_failure`, and `storm_surge` on every reset.
-- **Fault Tolerance & Checkpoints:** Automatically retries transient network drops and saves learned weights plus reward metrics to `wcos_learned_policy.json` every 50 episodes.
-- **Custom Model Hook:** Replace `agent.act(obs)` inside `train_carla_example.py` with your own PyTorch / JAX policy network to pre-train before transferring weights to CARLA.
+-4. Run simulation:powershell
+`python quickstart_carla.py`
+`python train_carla_example.py --hours 7`
 
-## Download results after the run:
-  python download_results.py --session-id <session_id> --out ./results
+-5. Save results after the run:powershell
+`python download_results.py --session-id <session_id> --out ./results`
 
-## Quick Verification & Custom Frameworks (not a part of simualtion process)
-- **2-second connection check:**
-  python quickstart_carla.py
-
-- **Stable-Baselines3 / Gymnasium (Optional) (`wcos_gym.py`):**
-  Install optional dependencies (`pip install gymnasium numpy stable-baselines3`) and wrap `WCOSGymEnv(base_url="https://verge-9h1f.onrender.com", api_key="your-alpha-api-key")` directly into `PPO("MlpPolicy", env)`.
-
-## Roadmap
-- Q1 2027: Multi-domain headless physics support (MuJoCo robotics manipulation & locomotion tasks alongside CARLA).
+What WCOS adds to CARLA:
+• Crisis rotation: road_blockage, sudden_pedestrian, signal_failure, and storm_surge.
+• Fault tolerance: Auto-retry on transient network drops.
+• Checkpoints: Automatic saving every 50 episodes, on interrupt, or on time limit.
+• Custom model hook: Easy agent.act(obs) replacement for PyTorch/JAX policies.
+• Live telemetry export: Data streaming via /dataset/export.
 
 ## Alpha Access & License
 Open a GitHub Issue in https://github.com/zheton85-web/wcos_sdk/issues or reply to our outreach email to request a personal alpha API key. Released under the MIT License.
