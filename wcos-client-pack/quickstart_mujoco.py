@@ -1,3 +1,4 @@
+import argparse
 import os
 from wcos_mujoco import WCOSMujocoEnv, MujocoAction
 
@@ -5,16 +6,28 @@ TASK = os.getenv("WCOS_MUJOCO_TASK", "cartpole")
 
 
 def main() -> None:
-    if not __import__("wcos_mujoco").MUJOCO_AVAILABLE:
+    parser = argparse.ArgumentParser(description="WCOS MuJoCo smoke test")
+    parser.add_argument("--task", default=TASK)
+    parser.add_argument("--render", action="store_true", help="Enable MuJoCo visualization (opt-in)")
+    args = parser.parse_args()
+
+    try:
+        from wcos_mujoco import MUJOCO_AVAILABLE
+    except Exception:
+        MUJOCO_AVAILABLE = False
+    if not MUJOCO_AVAILABLE:
         print("[ERROR] MuJoCo not installed. Run: pip install mujoco")
         return
-    env = WCOSMujocoEnv(task=TASK, domain_randomize=True, seed=42)
-    print(f"WCOS MuJoCo | Task: {TASK} | Obs dim: {env.task_info['obs_dim']}")
+
+    env = WCOSMujocoEnv(task=args.task, domain_randomize=True, seed=42, render=args.render)
+    print(f"WCOS MuJoCo | Task: {args.task} | Obs dim: {env.task_info['obs_dim']} | render={env.render_enabled}")
     obs = env.reset(scenario="external_perturbation")
     print(f"Reset obs: {obs.values} | scenario={obs.scenario}")
     for i in range(5):
         o, r, d, info = env.step(MujocoAction(values=[0.3]))
-        print(f"Step {i+1}: obs={o.values} reward={r:.3f} done={d}")
+        frame = env.render_frame()
+        extra = f" frame={frame.shape}" if frame is not None else ""
+        print(f"Step {i+1}: obs={o.values} reward={r:.3f} done={d}{extra}")
     env.close()
     print("\n[OK] MuJoCo smoke test completed successfully!")
 

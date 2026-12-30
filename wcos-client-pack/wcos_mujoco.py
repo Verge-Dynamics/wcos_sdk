@@ -174,6 +174,7 @@ class WCOSMujocoEnv:
         step_delay: float = 0.0,
         max_steps: Optional[int] = None,
         seed: Optional[int] = None,
+        render: bool = False,
     ):
         if not MUJOCO_AVAILABLE:
             raise ImportError(
@@ -193,6 +194,14 @@ class WCOSMujocoEnv:
 
         self.model = mujoco.MjModel.from_xml_string(self.task_info["xml"])
         self.data = mujoco.MjData(self.model)
+        self.render_enabled = bool(render)
+        self._renderer = None
+        if self.render_enabled:
+            try:
+                self._renderer = mujoco.Renderer(self.model, 240, 320)
+            except Exception as e:
+                print(f"[WARN] MuJoCo rendering unavailable ({e}); continuing headless.")
+                self.render_enabled = False
         self._base_masses = [self.model.body_mass[i] for i in range(self.model.nbody)]
         self._base_gravity = list(self.model.opt.gravity)
         self._base_damping = [self.model.dof_damping[i] for i in range(self.model.nv)]
@@ -441,6 +450,16 @@ class WCOSMujocoEnv:
             "qpos": list(self.data.qpos),
             "qvel": list(self.data.qvel),
         }
+
+    def render_frame(self):
+        """Return an RGB frame (numpy array) if rendering is enabled, else None."""
+        if not self.render_enabled or self._renderer is None:
+            return None
+        try:
+            self._renderer.update_scene(self.data)
+            return self._renderer.render()
+        except Exception:
+            return None
 
     def close(self) -> None:
         # nothing to release for local physics
