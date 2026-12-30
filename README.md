@@ -39,7 +39,7 @@ What happens during the run:
   python quickstart_carla.py
 
 - **Stable-Baselines3 / Gymnasium (`wcos_gym.py`):**
-  Install optional dependencies (`pip install gymnasium numpy stable-baselines3`) and wrap `WCOSGymEnv(base_url="https://onrender.com", api_key="your-alpha-api-key")` directly into `PPO("MlpPolicy", env)`.
+  Install optional dependencies (`pip install gymnasium numpy stable-baselines3`) and wrap `WCOSGymEnv(base_url="https://verge-9h1f.onrender.com", api_key="your-alpha-api-key")` directly into `PPO("MlpPolicy", env)`.
 
 ## Roadmap
 - Q1 2027: Multi-domain headless physics support (MuJoCo robotics manipulation & locomotion tasks alongside CARLA).
