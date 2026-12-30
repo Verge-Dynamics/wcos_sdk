@@ -29,7 +29,7 @@ What happens during the run:
 - **Online Policy Optimization:** Uses Evolution Strategies / Policy Search (`LightweightRLPolicy`) to perturb and update policy weights after every episode based on collision-free progress.
 - **Crisis Rotation:** Automatically cycles through `road_blockage`, `sudden_pedestrian`, `signal_failure`, and `storm_surge` on every reset.
 - **Fault Tolerance & Checkpoints:** Automatically retries transient network drops and saves learned weights plus reward metrics to `wcos_learned_policy.json` every 50 episodes.
-- **Custom Model Hook:** Replace `agent.act(obs)` inside `train_rl_example.py` with your own PyTorch / JAX policy network to pre-train before transferring weights to CARLA.
+- **Custom Model Hook:** Replace `agent.act(obs)` inside `train_carla_example.py` with your own PyTorch / JAX policy network to pre-train before transferring weights to CARLA.
 
 ## Download results after the run:
   python download_results.py --session-id <session_id> --out ./results
