@@ -3,10 +3,10 @@
 24/7 cloud headless simulation sandbox by Verge Dynamics for pre-training collision-avoidance driving policies in multi-hour runs before deploying to CARLA — without local 3D GPU overhead.
 
 ## What Is Included
-- `train_rl_example.py`: Primary multi-hour online RL training loop (`LightweightRLPolicy`) with automatic crisis scenario rotation and policy checkpointing.
+- `train_carla_example.py`: Primary multi-hour online RL training loop (`LightweightRLPolicy`) with automatic crisis scenario rotation and policy checkpointing.
 - `wcos_sdk.py`: Core REST client (`WCOSClient`) and native RL environment (`WCOSEnv`).
 - `wcos_gym.py`: Gymnasium / Stable-Baselines3 wrapper (`WCOSGymEnv`) for custom PPO/SAC pipelines.
-- `quickstart_example.py`: 5-step smoke test to verify API key authentication and live telemetry.
+- `quickstart_carla.py`: 5-step smoke test to verify API key authentication and live telemetry.
 - `QUICKSTART.md`: Local setup and troubleshooting guide.
 - `download_results.py`: After training finishes, collect the run's artefacts (learned policy + server telemetry + summary) into a single downloadable zip. Not part of the simulation process.
 
@@ -23,7 +23,7 @@
 ## Multi-Hour RL Pre-Training (`train_rl_example.py`)
 Run a continuous 7-hour headless training session out of the box (no PyTorch or local GPU required):
 
-   python train_rl_example.py --hours 7
+   python train_carla_example.py --hours 7
 
 What happens during the run:
 - **Online Policy Optimization:** Uses Evolution Strategies / Policy Search (`LightweightRLPolicy`) to perturb and update policy weights after every episode based on collision-free progress.
@@ -36,7 +36,7 @@ What happens during the run:
 
 ## Quick Verification & Custom Frameworks (not a part of simualtion process)
 - **2-second connection check:**
-  python quickstart_example.py
+  python quickstart_carla.py
 
 - **Stable-Baselines3 / Gymnasium (`wcos_gym.py`):**
   Install optional dependencies (`pip install gymnasium numpy stable-baselines3`) and wrap `WCOSGymEnv(base_url="https://onrender.com", api_key="your-alpha-api-key")` directly into `PPO("MlpPolicy", env)`.
