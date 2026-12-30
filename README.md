@@ -34,10 +34,15 @@
 
 What WCOS adds to MuJoCo:
 • Domain randomization: Dynamic mass, friction, gravity, damping, and actuator gains.
+
 • Edge-case scenarios: actuator_failure, sensor_noise, external_perturbation, terrain_roughness, payload_shift, and delayed_control.
+
 • Curriculum learning: Auto-escalates difficulty based on policy success rate.
+
 • Safety layer: Torque/velocity limits, collision penalties, and early termination.
+
 • Multi-task registry: Extensible support for cartpole and reacher.
+
 • Flexible rendering: Headless by default, optional visualization via --render.
 
 
@@ -62,9 +67,13 @@ cd wcos_sdk/wcos-client-pack`
 
 What WCOS adds to CARLA:
 • Crisis rotation: road_blockage, sudden_pedestrian, signal_failure, and storm_surge.
+
 • Fault tolerance: Auto-retry on transient network drops.
+
 • Checkpoints: Automatic saving every 50 episodes, on interrupt, or on time limit.
+
 • Custom model hook: Easy agent.act(obs) replacement for PyTorch/JAX policies.
+
 • Live telemetry export: Data streaming via /dataset/export.
 
 ## Alpha Access & License
