@@ -22,7 +22,7 @@ from pathlib import Path
 
 from wcos_sdk import WCOSClient
 
-API_URL = os.getenv("WCOS_API_URL", "https://verge-9h1f.onrender.com")
+API_URL = os.getenv("WCOS_API_URL", "https://verge-9h1f.onrender.com/api/v1")
 API_KEY = os.getenv("WCOS_API_KEY", "your-alpha-api-key")
 POLICY_FILE = "wcos_learned_policy.json"
 
