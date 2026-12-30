@@ -32,7 +32,7 @@
 -  Save results after the run:powershell
 `python download_results.py --out ./results`
 
-What WCOS adds to MuJoCo:
+## What WCOS adds to MuJoCo:
 • Domain randomization: Dynamic mass, friction, gravity, damping, and actuator gains.
 
 • Edge-case scenarios: actuator_failure, sensor_noise, external_perturbation, terrain_roughness, payload_shift, and delayed_control.
@@ -65,7 +65,7 @@ cd wcos_sdk/wcos-client-pack`
 -  Save results after the run:powershell
 `python download_results.py --session-id <session_id> --out ./results`
 
-What WCOS adds to CARLA:
+## What WCOS adds to CARLA:
 • Crisis rotation: road_blockage, sudden_pedestrian, signal_failure, and storm_surge.
 
 • Fault tolerance: Auto-retry on transient network drops.
