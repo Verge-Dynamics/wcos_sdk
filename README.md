@@ -22,14 +22,14 @@
 
 (Optional for Stable-Baselines3: pip install gymnasium numpy stable-baselines3)
 
--3. Set your API key:powershell
+- 3. Set your API key:powershell
 `$env:WCOS_API_KEY="your-alpha-api-key"`
 
--4. Run simulation:powershell
+- 4. Run simulation:powershell
 `python quickstart_mujoco.py`
 `python train_mujoco_example.py --hours 1 --task cartpole`
 
--5. Save results after the run:powershell
+- 5. Save results after the run:powershell
 `python download_results.py --out ./results`
 
 What WCOS adds to MuJoCo:
@@ -43,21 +43,21 @@ What WCOS adds to MuJoCo:
 
 ## Setup & Run — CARLA (Cloud Headless)
 
--1. Clone the repository and enter the directory:powershell
+- 1. Clone the repository and enter the directory:powershell
 `git clone https://github.com/zheton85-web/wcos_sdk.git
 cd wcos_sdk/wcos-client-pack`
 
--2. Install dependency:powershell
+- 2. Install dependency:powershell
 `pip install requests`
 
--3. Set your API key:powershell
+- 3. Set your API key:powershell
 `$env:WCOS_API_KEY="your-alpha-api-key"`
 
--4. Run simulation:powershell
+- 4. Run simulation:powershell
 `python quickstart_carla.py`
 `python train_carla_example.py --hours 7`
 
--5. Save results after the run:powershell
+- 5. Save results after the run:powershell
 `python download_results.py --session-id <session_id> --out ./results`
 
 What WCOS adds to CARLA:
