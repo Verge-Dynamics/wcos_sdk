@@ -1,6 +1,6 @@
 """WCOS Training Results Downloader (Option C — client side).
 
-Run this AFTER `train_rl_example.py` finishes to collect the training
+Run this AFTER `train_carla_example.py` finishes to collect the training
 artefacts from the Render cloud and bundle them into a downloadable zip:
 
     python download_results.py --session-id <session_id> --out ./results
@@ -22,7 +22,7 @@ from pathlib import Path
 
 from wcos_sdk import WCOSClient
 
-API_URL = os.getenv("WCOS_API_URL", "https://onrender.com")
+API_URL = os.getenv("WCOS_API_URL", "https://verge-9h1f.onrender.com")
 API_KEY = os.getenv("WCOS_API_KEY", "your-alpha-api-key")
 POLICY_FILE = "wcos_learned_policy.json"
 
