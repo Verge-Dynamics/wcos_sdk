@@ -12,7 +12,8 @@
 
 ## Setup
 1. Clone the repository and enter the package directory:
-   git clone https://github.com cd wcos_sdk/wcos-client-pack
+   git clone https://github.com
+cd wcos_sdk/wcos-client-pack
 
 
 2. Install the required dependency:
@@ -21,7 +22,7 @@
 3. Set your personal alpha API key:
    export WCOS_API_KEY="your-alpha-api-key"
 
-## Multi-Hour RL Pre-Training (`train_rl_example.py`)
+## Multi-Hour RL Pre-Training (`train_carla_example.py`)
 Run a continuous 7-hour headless training session out of the box (no PyTorch or local GPU required):
 
    python train_carla_example.py --hours 7
@@ -39,12 +40,12 @@ What happens during the run:
 - **2-second connection check:**
   python quickstart_carla.py
 
-- **Stable-Baselines3 / Gymnasium (`wcos_gym.py`):**
+- **Stable-Baselines3 / Gymnasium (Optional) (`wcos_gym.py`):**
   Install optional dependencies (`pip install gymnasium numpy stable-baselines3`) and wrap `WCOSGymEnv(base_url="https://verge-9h1f.onrender.com", api_key="your-alpha-api-key")` directly into `PPO("MlpPolicy", env)`.
 
 ## Roadmap
 - Q1 2027: Multi-domain headless physics support (MuJoCo robotics manipulation & locomotion tasks alongside CARLA).
 
 ## Alpha Access & License
-Open a GitHub Issue in https://github.com/zheton85-web/wcos_sdk/tree/main/wcos-client-pack or reply to our outreach email to request a personal alpha API key. Released under the MIT License.
+Open a GitHub Issue in https://github.com/zheton85-web/wcos_sdk/issues or reply to our outreach email to request a personal alpha API key. Released under the MIT License.
 
