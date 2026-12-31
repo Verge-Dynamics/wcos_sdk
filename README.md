@@ -9,7 +9,11 @@
 - `quickstart_carla.py`: 5-step smoke test to verify API key authentication and live telemetry.
 - `QUICKSTART.md`: Local setup and troubleshooting guide.
 - `download_results.py`: After training finishes, collect the run's artefacts (learned policy + server telemetry + summary) into a single downloadable zip. Not part of the simulation process.
-
+- `train_mujoco_example.py`: Multi-hour MuJoCo RL training loop with domain randomization, edge-case scenarios, and curriculum learning.
+- `wcos_mujoco.py`: Local MuJoCo physics env (WCOSMujocoEnv) with domain randomization and edge-case scenarios.
+- `wcos_mujoco_gym.py`: Gymnasium wrapper for MuJoCo tasks.
+- `quickstart_mujoco.py`: MuJoCo smoke test (optional --render).
+- `verify_pack.py`: One-command verification of CARLA + MuJoCo readiness (no network/training).
 
 ## Setup & Run — MuJoCo (Local Physics)
 
