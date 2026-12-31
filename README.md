@@ -2,7 +2,7 @@
 
 24/7 simulation sandbox & stress-testing SDK by Verge Dynamics for pre-training RL policies across CARLA (cloud headless runs without local 3D GPU overhead) and MuJoCo (local robotics physics with optional --render visualization) — featuring automated fault injection, domain randomization, and curriculum learning.
 
-## !read the setup & run section for both MuJoCo and Carla (below) if u want to start a training procces!
+## read the setup & run section for both MuJoCo and Carla (below) if u want to start a training procces!
 
 ## What Is Included
 - `train_carla_example.py`: Primary multi-hour online RL training loop (`LightweightRLPolicy`) with automatic crisis scenario rotation and policy checkpointing.
