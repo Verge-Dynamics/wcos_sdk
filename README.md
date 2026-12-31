@@ -2,6 +2,8 @@
 
 24/7 simulation sandbox & stress-testing SDK by Verge Dynamics for pre-training RL policies across CARLA (cloud headless runs without local 3D GPU overhead) and MuJoCo (local robotics physics with optional --render visualization) — featuring automated fault injection, domain randomization, and curriculum learning.
 
+## !read the setup & run section for both MuJoCo and Carla (below) if u want to start a training procces!
+
 ## What Is Included
 - `train_carla_example.py`: Primary multi-hour online RL training loop (`LightweightRLPolicy`) with automatic crisis scenario rotation and policy checkpointing.
 - `wcos_sdk.py`: Core REST client (`WCOSClient`) and native RL environment (`WCOSEnv`).
@@ -21,18 +23,16 @@
    `git clone https://github.com/zheton85-web/wcos_sdk.git
    cd wcos_sdk/wcos-client-pack`
 
--  Install dependencies:powershell
+-  Install dependencies:
 `pip install mujoco`
 
 (Optional for Stable-Baselines3: pip install gymnasium numpy stable-baselines3)
 
--  Set your API key:powershell
+-  Set your API key:
 `$env:WCOS_API_KEY="your-alpha-api-key"`
 
--  Run simulation:powershell
-`python quickstart_mujoco.py`
-`Train: `python train_mujoco_example.py --hours 1 --task cartpole`
-       (headless by default; add --render for optional visualization)
+-  Run simulation:
+`python train_mujoco_example.py` --hours 1 --task cartpole (renders by default; add --headless to disable)
 
 -  Save results after the run:powershell
 `python download_results.py --out ./results`
@@ -57,17 +57,17 @@
 `git clone https://github.com/zheton85-web/wcos_sdk.git
 cd wcos_sdk/wcos-client-pack`
 
--  Install dependency:powershell
+-  Install dependency:
 `pip install requests`
 
--  Set your API key:powershell
+-  Set your API key:
 `$env:WCOS_API_KEY="your-alpha-api-key"`
 
--  Run simulation:powershell
+-  Run simulation:
 `python quickstart_carla.py`
 `python train_carla_example.py --hours 7`
 
--  Save results after the run:powershell
+-  Save results after the run:
 `python download_results.py --session-id <session_id> --out ./results`
 
 ## What WCOS adds to CARLA:
