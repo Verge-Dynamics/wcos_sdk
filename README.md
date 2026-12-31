@@ -1,8 +1,3 @@
-<p align="center">
-  <img src="WCOSlogo.png" alt="World Core OS" width="90" />
-</p>
-
-
 
 # WCOS Python SDK
 
