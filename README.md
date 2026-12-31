@@ -31,7 +31,8 @@
 
 -  Run simulation:powershell
 `python quickstart_mujoco.py`
-`python train_mujoco_example.py --hours 1 --task cartpole`
+`Train: `python train_mujoco_example.py --hours 1 --task cartpole`
+       (headless by default; add --render for optional visualization)
 
 -  Save results after the run:powershell
 `python download_results.py --out ./results`
