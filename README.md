@@ -1,6 +1,6 @@
 # WCOS Python SDK
 
-24/7 cloud headless simulation sandbox by Verge Dynamics for pre-training collision-avoidance driving policies in multi-hour runs before deploying to CARLA — without local 3D GPU overhead.
+24/7 simulation sandbox & stress-testing SDK by Verge Dynamics for pre-training RL policies across CARLA (cloud headless runs without local 3D GPU overhead) and MuJoCo (local robotics physics with optional --render visualization) — featuring automated fault injection, domain randomization, and curriculum learning.
 
 ## What Is Included
 - `train_carla_example.py`: Primary multi-hour online RL training loop (`LightweightRLPolicy`) with automatic crisis scenario rotation and policy checkpointing.
