@@ -81,6 +81,9 @@ cd wcos_sdk/wcos-client-pack`
 
 • Live telemetry export: Data streaming via /dataset/export.
 
+## Roadmap
+working on v0.3.0
+
 ## Alpha Access & License
 Open a GitHub Issue in https://github.com/zheton85-web/wcos_sdk/issues or reply to our outreach email to request a personal alpha API key. Released under the MIT License.
 
