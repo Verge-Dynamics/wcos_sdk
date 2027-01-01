@@ -32,6 +32,10 @@ from typing import Any, Dict, List, Optional, Tuple
 try:
     import mujoco
     MUJOCO_AVAILABLE = True
+    try:
+        import mujoco.viewer
+    except Exception:
+        pass
 except Exception:  # pragma: no cover - optional dependency
     mujoco = None
     MUJOCO_AVAILABLE = False
@@ -174,7 +178,7 @@ class WCOSMujocoEnv:
         step_delay: float = 0.0,
         max_steps: Optional[int] = None,
         seed: Optional[int] = None,
-        render: bool = False,
+        render: bool = True,
     ):
         if not MUJOCO_AVAILABLE:
             raise ImportError(
@@ -195,13 +199,21 @@ class WCOSMujocoEnv:
         self.model = mujoco.MjModel.from_xml_string(self.task_info["xml"])
         self.data = mujoco.MjData(self.model)
         self.render_enabled = bool(render)
+        self._viewer = None
         self._renderer = None
         if self.render_enabled:
+            # Interactive viewer window (launch_passive runs in background thread)
             try:
-                self._renderer = mujoco.Renderer(self.model, 240, 320)
+                self._viewer = mujoco.viewer.launch_passive(self.model, self.data)
             except Exception as e:
-                print(f"[WARN] MuJoCo rendering unavailable ({e}); continuing headless.")
+                print(f"[WARN] MuJoCo interactive viewer unavailable ({e}); continuing headless.")
                 self.render_enabled = False
+            # Offscreen renderer for frame capture (optional)
+            if self.render_enabled:
+                try:
+                    self._renderer = mujoco.Renderer(self.model, 240, 320)
+                except Exception:
+                    self._renderer = None
         self._base_masses = [self.model.body_mass[i] for i in range(self.model.nbody)]
         self._base_gravity = list(self.model.opt.gravity)
         self._base_damping = [self.model.dof_damping[i] for i in range(self.model.nv)]
@@ -366,6 +378,7 @@ class WCOSMujocoEnv:
             self.data.qvel[0] += (self.rng.random() * 2 - 1) * 2.0
 
         mujoco.mj_forward(self.model, self.data)
+        self._sync_viewer()
         return self._get_obs()
 
     def step(self, action: MujocoAction) -> Tuple[MujocoObservation, float, bool, Dict]:
@@ -410,6 +423,7 @@ class WCOSMujocoEnv:
 
         mujoco.mj_step(self.model, self.data)
         self._step_count += 1
+        self._sync_viewer()
 
         if self.step_delay > 0:
             time.sleep(self.step_delay)
@@ -451,9 +465,43 @@ class WCOSMujocoEnv:
             "qvel": list(self.data.qvel),
         }
 
+    def _sync_viewer(self) -> None:
+        if self._viewer is None:
+            return
+        try:
+            if not self._viewer.is_running():
+                self._viewer = None
+                self.render_enabled = False
+                return
+            self._viewer.sync()
+        except Exception:
+            self._viewer = None
+            self.render_enabled = False
+
+    def viewer_alive(self) -> bool:
+        if not self.render_enabled:
+            return True
+        if self._viewer is None:
+            return False
+        try:
+            return bool(self._viewer.is_running())
+        except Exception:
+            return False
+        if self._viewer is None:
+            return
+        try:
+            if not self._viewer.is_running():
+                self._viewer = None
+                self.render_enabled = False
+                return
+            self._viewer.sync()
+        except Exception:
+            self._viewer = None
+            self.render_enabled = False
+
     def render_frame(self):
-        """Return an RGB frame (numpy array) if rendering is enabled, else None."""
-        if not self.render_enabled or self._renderer is None:
+        """Return an RGB frame (numpy array) if offscreen renderer available, else None."""
+        if self._renderer is None:
             return None
         try:
             self._renderer.update_scene(self.data)
@@ -462,8 +510,18 @@ class WCOSMujocoEnv:
             return None
 
     def close(self) -> None:
-        # nothing to release for local physics
-        pass
+        if self._viewer is not None:
+            try:
+                self._viewer.close()
+            except Exception:
+                pass
+            self._viewer = None
+        if self._renderer is not None:
+            try:
+                self._renderer.close()
+            except Exception:
+                pass
+            self._renderer = None
 
 
 # ---------------------------------------------------------------------------

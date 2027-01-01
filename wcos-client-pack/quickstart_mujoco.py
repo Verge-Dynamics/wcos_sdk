@@ -8,7 +8,7 @@ TASK = os.getenv("WCOS_MUJOCO_TASK", "cartpole")
 def main() -> None:
     parser = argparse.ArgumentParser(description="WCOS MuJoCo smoke test")
     parser.add_argument("--task", default=TASK)
-    parser.add_argument("--render", action="store_true", help="Enable MuJoCo visualization (opt-in)")
+    parser.add_argument("--headless", action="store_true", help="Disable visualization (render on by default)")
     args = parser.parse_args()
 
     try:
@@ -19,7 +19,7 @@ def main() -> None:
         print("[ERROR] MuJoCo not installed. Run: pip install mujoco")
         return
 
-    env = WCOSMujocoEnv(task=args.task, domain_randomize=True, seed=42, render=args.render)
+    env = WCOSMujocoEnv(task=args.task, domain_randomize=True, seed=42, render=not args.headless)
     print(f"WCOS MuJoCo | Task: {args.task} | Obs dim: {env.task_info['obs_dim']} | render={env.render_enabled}")
     obs = env.reset(scenario="external_perturbation")
     print(f"Reset obs: {obs.values} | scenario={obs.scenario}")

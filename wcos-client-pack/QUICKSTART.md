@@ -24,6 +24,6 @@ Welcome to **WCOS (World Core OS)** by **Verge Dynamics** - a 24/7 cloud simulat
 
 ## 4. MuJoCo (optional, local physics)
 1. Install: `pip install mujoco` (and `pip install gymnasium` for the SB3 wrapper).
-2. Smoke test: `python quickstart_mujoco.py`
-3. Train: `python train_mujoco_example.py --hours 1 --task cartpole`
+2. Smoke test: `python quickstart_mujoco.py` (renders by default; add `--headless` to disable)
+3. Train: `python train_mujoco_example.py --hours 1 --task cartpole` (renders by default; add `--headless` to disable)
 4. Download results: `python download_results.py --session-id <id> --out ./results` (auto-detects `mujoco_learned_policy.json`).
