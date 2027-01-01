@@ -35,7 +35,7 @@
 -  Run simulation:
 `python train_mujoco_example.py` --hours 1 --task cartpole (renders by default; add --headless to disable)
 
--  Save results after the run:powershell
+-  Save results after the run:
 `python download_results.py --out ./results`
 
 ## What WCOS adds to MuJoCo:
