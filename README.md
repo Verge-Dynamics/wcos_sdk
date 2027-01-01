@@ -33,7 +33,7 @@
  for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
 
 
- for bash: `export WCOS_API_KEY="your-alpha-api-key"`
+- for bash: `export WCOS_API_KEY="your-alpha-api-key"`
 
 
 -  Run simulation:
@@ -69,7 +69,7 @@ cd wcos_sdk/wcos-client-pack`
  for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
 
 
- for bash: `export WCOS_API_KEY="your-alpha-api-key" `
+- for bash: `export WCOS_API_KEY="your-alpha-api-key" `
 
 -  Run simulation:
 `python quickstart_carla.py`
