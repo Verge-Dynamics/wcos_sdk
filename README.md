@@ -31,8 +31,8 @@
 
 (Optional for Stable-Baselines3: pip install gymnasium numpy stable-baselines3)
 
-[!IMPORTANT]
-You must set WCOS_API_KEY in your terminal session before running any training or smoke-test scripts.
+> [!IMPORTANT]
+> You must set WCOS_API_KEY in your terminal session before running any training or smoke-test scripts.
 
 -  Set your API key:
  for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
@@ -70,8 +70,8 @@ cd wcos_sdk/wcos-client-pack`
 -  Install dependency:
 `pip install requests`
 
-[!IMPORTANT]
-You must set WCOS_API_KEY in your terminal session before running any training or smoke-test scripts.
+> [!IMPORTANT]
+> You must set WCOS_API_KEY in your terminal session before running any training or smoke-test scripts.
 
 -  Set your API key:
  for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
