@@ -18,7 +18,7 @@
 - `quickstart_mujoco.py`: MuJoCo smoke test (optional --render).
 - `verify_pack.py`: One-command verification of CARLA + MuJoCo readiness (no network/training).
 
-## Setup & Run — MuJoCo (Local Physics)
+## Setup & Run — MuJoCo (Local Physics — Windows / Bash)
 
 -  Clone the repository and enter the directory:powershell
    `git clone https://github.com/Verge-Dynamics/wcos_sdk.git
@@ -30,7 +30,9 @@
 (Optional for Stable-Baselines3: pip install gymnasium numpy stable-baselines3)
 
 -  Set your API key:
-`$env:WCOS_API_KEY="your-alpha-api-key"`
+ for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
+ for bash: `export WCOS_API_KEY="your-alpha-api-key"`
+
 
 -  Run simulation:
 `python train_mujoco_example.py` --hours 1 --task cartpole (renders by default; add --headless to disable)
@@ -52,7 +54,7 @@
 • Flexible rendering: Headless by default, optional visualization via --render.
 
 
-## Setup & Run — CARLA (Cloud Headless)
+## Setup & Run — CARLA (Cloud Headless - Windows / Bash)
 
 -  Clone the repository and enter the directory:powershell
 `git clone https://github.com/Verge-Dynamics/wcos_sdk.git
@@ -62,7 +64,8 @@ cd wcos_sdk/wcos-client-pack`
 `pip install requests`
 
 -  Set your API key:
-`$env:WCOS_API_KEY="your-alpha-api-key"`
+ for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
+ for bash: `export WCOS_API_KEY="your-alpha-api-key" `
 
 -  Run simulation:
 `python quickstart_carla.py`
