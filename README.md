@@ -21,7 +21,7 @@
 ## Setup & Run — MuJoCo (Local Physics)
 
 -  Clone the repository and enter the directory:powershell
-   `git clone https://github.com/zheton85-web/wcos_sdk.git
+   `git clone https://github.com/Verge-Dynamics/wcos_sdk.git
    cd wcos_sdk/wcos-client-pack`
 
 -  Install dependencies:
@@ -55,7 +55,7 @@
 ## Setup & Run — CARLA (Cloud Headless)
 
 -  Clone the repository and enter the directory:powershell
-`git clone https://github.com/zheton85-web/wcos_sdk.git
+`git clone https://github.com/Verge-Dynamics/wcos_sdk.git
 cd wcos_sdk/wcos-client-pack`
 
 -  Install dependency:
