@@ -31,6 +31,8 @@
 
 -  Set your API key:
  for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
+
+
  for bash: `export WCOS_API_KEY="your-alpha-api-key"`
 
 
@@ -65,6 +67,8 @@ cd wcos_sdk/wcos-client-pack`
 
 -  Set your API key:
  for powershell: `$env:WCOS_API_KEY="your-alpha-api-key"`
+
+
  for bash: `export WCOS_API_KEY="your-alpha-api-key" `
 
 -  Run simulation:
