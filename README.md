@@ -96,7 +96,7 @@ cd wcos_sdk/wcos-client-pack`
 ## Roadmap
 ## Roadmap & Releases
 
-* **Current (`v0.2.5-alpha`):** Live 3D MuJoCo viewer & explicit `--scenario` / `--crisis` CLI controls — [view all releases](https://github.com).
+* **Current (`v0.2.5-alpha`):** Live 3D MuJoCo viewer & explicit `--scenario` / `--crisis` CLI controls — [view all releases](https://github.com/Verge-Dynamics/wcos_sdk/releases).
 * **Next (`v0.3.0-alpha`):** Sim-to-Real Safety Reports (`wcos_report.py`), `quadruped` & `manipulator` tasks, and modular scenario plugins.
 
 
