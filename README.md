@@ -12,7 +12,7 @@
 What Is Included (compact, for training)
 
 - `train_mujoco_example.py` — Multi-hour local MuJoCo RL training loop with domain randomization & curriculum learning.
-- `train_carla_example.py` — Multi-hour cloud headless CARLA training loop with crisis rotation & checkpoints.
+- `train_rl_example.py` — Multi-hour cloud headless CARLA training loop with crisis rotation & checkpoints.
 - `quickstart_mujoco.py` — quickstart_carla.py — Fast smoke tests to verify local physics and cloud API connection.
 - `download_results.py` — Collects trained policies, telemetry, and summaries into a .zip archive.
 
@@ -77,7 +77,7 @@ cd wcos_sdk/wcos-client-pack`
 
 -  Run simulation:
 `python quickstart_carla.py`
-`python train_carla_example.py --hours 7`
+`python train_rl_example.py --hours 7`
 
 -  Save results after the run:
 `python download_results.py --session-id <session_id> --out ./results`
