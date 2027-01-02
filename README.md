@@ -103,3 +103,5 @@ cd wcos_sdk/wcos-client-pack`
 ## Alpha Access & License
 Open a GitHub Issue in https://github.com/zheton85-web/wcos_sdk/issues to request a personal alpha API key. Released under the MIT License.
 
+- If you find WCOS useful for your robotics or driving research, consider giving the repo a ⭐ to help others discover it
+
