@@ -5,7 +5,7 @@ By default, training rotates across all edge cases with curriculum scaling. To i
 - python train_mujoco_example.py --hours 1 --task cartpole --scenario nominal
   
 - python train_mujoco_example.py --hours 1 --task cartpole --scenario actuator_failure
-- 
+  
 - python train_mujoco_example.py --hours 1 --task cartpole --scenario sensor_noise
   
 - python train_mujoco_example.py --hours 1 --task cartpole --scenario external_perturbation
