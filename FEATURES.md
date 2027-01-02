@@ -22,11 +22,11 @@
 > [!IMPORTANT]
 > By default, CARLA training rotates through all 4 crises. To isolate a specific crisis scenario, pass --crisis:
 
-- python train_carla_example.py --hours 7 --crisis road_blockage
+- python train_rl_example.py --hours 7 --crisis road_blockage
   
-- python train_carla_example.py --hours 7 --crisis sudden_pedestrian
+- python train_rl_example.py --hours 7 --crisis sudden_pedestrian
   
-- python train_carla_example.py --hours 7 --crisis signal_failure
+- python train_rl_example.py --hours 7 --crisis signal_failure
   
-- python train_carla_example.py --hours 7 --crisis storm_surge
+- python train_rl_example.py --hours 7 --crisis storm_surge
   
