@@ -9,7 +9,7 @@
 > [!TIP]
 > if you already have started the simulation process, check  `FEATURES_md.` for instruction how to start each edge-case scenario that WCOS proveds
 
-What Is Included (compact, for training)
+## What Is Included (compact, for training)
 
 - `train_mujoco_example.py` — Multi-hour local MuJoCo RL training loop with domain randomization & curriculum learning.
 - `train_rl_example.py` — Multi-hour cloud headless CARLA training loop with crisis rotation & checkpoints.
