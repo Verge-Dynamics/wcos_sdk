@@ -7,7 +7,7 @@
 > **Ready to start training?** Jump directly to the step-by-step setup guides below for **[MuJoCo (Local Physics)](#setup--run--mujoco-local-physics--windows--bash)** or **[CARLA (Cloud Headless)](#setup--run--carla-cloud-headless--windows--bash)**.
 
 > [!TIP]
-> if you already have started the simulation process, check  `FEATURES_md.` for instruction how to start each edge-case scenario that WCOS proveds
+> if you already have started the simulation process, check  `FEATURES_md` for instruction how to start each edge-case scenario that WCOS proveds
 
 ## What Is Included (compact, for training)
 
