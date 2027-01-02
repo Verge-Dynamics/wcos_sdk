@@ -1,6 +1,7 @@
 ## Triggering Specific Edge-Case Scenarios (MuJoCo)
 
-By default, training rotates across all edge cases with curriculum scaling. To isolate and test a specific anomaly (or run a clean nominal baseline), pass --scenario:
+> [!IMPORTANT]
+> By default, training rotates across all edge cases with curriculum scaling. To isolate and test a specific anomaly (or run a clean nominal baseline), pass --scenario:
 
 - python train_mujoco_example.py --hours 1 --task cartpole --scenario nominal
   
@@ -18,7 +19,8 @@ By default, training rotates across all edge cases with curriculum scaling. To i
 
 ## Triggering Specific Crisis Scenarios (CARLA)
 
-By default, CARLA training rotates through all 4 crises. To isolate a specific crisis scenario, pass --crisis:
+> [!IMPORTANT]
+> By default, CARLA training rotates through all 4 crises. To isolate a specific crisis scenario, pass --crisis:
 
 - python train_carla_example.py --hours 7 --crisis road_blockage
   
