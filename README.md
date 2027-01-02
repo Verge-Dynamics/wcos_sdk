@@ -59,7 +59,7 @@
 
 ## Setup & Run — CARLA (Cloud Headless - Windows / Bash)
 
--  Clone the repository and enter the directory:powershell
+-  Clone the repository and enter the directory:
 `git clone https://github.com/Verge-Dynamics/wcos_sdk.git
 cd wcos_sdk/wcos-client-pack`
 
