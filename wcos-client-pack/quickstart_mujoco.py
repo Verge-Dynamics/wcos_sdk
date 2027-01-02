@@ -1,6 +1,6 @@
 import argparse
 import os
-from wcos_mujoco import WCOSMujocoEnv, MujocoAction
+from wcos_mujoco import WCOSMujocoEnv, MujocoAction, EDGE_CASES
 
 TASK = os.getenv("WCOS_MUJOCO_TASK", "cartpole")
 
@@ -8,6 +8,8 @@ TASK = os.getenv("WCOS_MUJOCO_TASK", "cartpole")
 def main() -> None:
     parser = argparse.ArgumentParser(description="WCOS MuJoCo smoke test")
     parser.add_argument("--task", default=TASK)
+    parser.add_argument("--scenario", type=str, default="external_perturbation", choices=["nominal"] + EDGE_CASES,
+                        help="Edge case to test")
     parser.add_argument("--headless", action="store_true", help="Disable visualization (render on by default)")
     args = parser.parse_args()
 
@@ -21,7 +23,7 @@ def main() -> None:
 
     env = WCOSMujocoEnv(task=args.task, domain_randomize=True, seed=42, render=not args.headless)
     print(f"WCOS MuJoCo | Task: {args.task} | Obs dim: {env.task_info['obs_dim']} | render={env.render_enabled}")
-    obs = env.reset(scenario="external_perturbation")
+    obs = env.reset(scenario=args.scenario if args.scenario != "nominal" else None)
     print(f"Reset obs: {obs.values} | scenario={obs.scenario}")
     for i in range(5):
         o, r, d, info = env.step(MujocoAction(values=[0.3]))

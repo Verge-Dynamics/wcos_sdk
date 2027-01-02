@@ -74,7 +74,7 @@ class LightweightRLPolicy:
                 self.weights[i][j] += self.lr * clipped_adv * noise[i][j]
 
 
-def run_long_pretraining(hours: float = 7.0, max_steps_per_episode: int = 500):
+def run_long_pretraining(hours: float = 7.0, max_steps_per_episode: int = 500, crisis: str | None = None):
     env = WCOSEnv(
         base_url=API_URL,
         api_key=API_KEY,
@@ -96,7 +96,7 @@ def run_long_pretraining(hours: float = 7.0, max_steps_per_episode: int = 500):
     try:
         while time.time() < deadline:
             episode += 1
-            scenario = random.choice(SCENARIOS)
+            scenario = crisis if crisis else random.choice(SCENARIOS)
             noise = agent.sample_perturbation()
 
             try:
@@ -212,5 +212,7 @@ def run_long_pretraining(hours: float = 7.0, max_steps_per_episode: int = 500):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Multi-hour WCOS headless RL policy training")
     parser.add_argument("--hours", type=float, default=7.0, help="Training duration in hours (default: 7.0)")
+    parser.add_argument("--crisis", type=str, default=None, choices=SCENARIOS,
+                        help="Force a single crisis scenario (default: auto-rotate all)")
     args = parser.parse_args()
-    run_long_pretraining(hours=args.hours)
+    run_long_pretraining(hours=args.hours, crisis=args.crisis)

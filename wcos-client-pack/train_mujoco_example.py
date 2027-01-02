@@ -50,7 +50,7 @@ class LightweightMujocoPolicy:
 
 def run_mujoco_training(hours: float = 1.0, task: str = "cartpole",
                         max_steps_per_episode: int = 300, curriculum: bool = True,
-                        render: bool = True):
+                        render: bool = True, scenario: str | None = None):
     env = WCOSMujocoEnv(task=task, domain_randomize=True, step_delay=0.0, render=render)
     info = env.task_info
     agent = LightweightMujocoPolicy(obs_dim=info["obs_dim"], action_dim=info["action_dim"])
@@ -68,7 +68,7 @@ def run_mujoco_training(hours: float = 1.0, task: str = "cartpole",
     try:
         while time.time() < deadline:
             episode += 1
-            scenario = random.choice(["nominal"] + EDGE_CASES)
+            scenario = scenario if scenario else random.choice(["nominal"] + EDGE_CASES)
             noise = agent.sample_perturbation()
 
             try:
@@ -162,7 +162,9 @@ if __name__ == "__main__":
     parser.add_argument("--hours", type=float, default=1.0)
     parser.add_argument("--task", type=str, default="cartpole", choices=TASKS)
     parser.add_argument("--no-curriculum", action="store_true")
+    parser.add_argument("--scenario", type=str, default=None, choices=["nominal"] + EDGE_CASES,
+                        help="Force a single edge case (default: auto-rotate all)")
     parser.add_argument("--headless", action="store_true", help="Disable visualization (render on by default)")
     args = parser.parse_args()
     run_mujoco_training(hours=args.hours, task=args.task, curriculum=not args.no_curriculum,
-                        render=not args.headless)
+                        render=not args.headless, scenario=args.scenario)
