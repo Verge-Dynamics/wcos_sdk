@@ -94,7 +94,11 @@ cd wcos_sdk/wcos-client-pack`
 • Live telemetry export: Data streaming via /dataset/export.
 
 ## Roadmap
-working on v0.3.0-alpha.
+## Roadmap & Releases
+
+* **Current (`v0.2.5-alpha`):** Live 3D MuJoCo viewer & explicit `--scenario` / `--crisis` CLI controls — [view all releases](https://github.com).
+* **Next (`v0.3.0-alpha`):** Sim-to-Real Safety Reports (`wcos_report.py`), `quadruped` & `manipulator` tasks, and modular scenario plugins.
+
 
 ## Alpha Access & License
 Open a GitHub Issue in https://github.com/zheton85-web/wcos_sdk/issues to request a personal alpha API key. Released under the MIT License.
